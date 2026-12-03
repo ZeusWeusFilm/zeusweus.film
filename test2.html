@@ -1,64 +1,490 @@
-<!-- ZeusWeusFilm logo / secret IDIR entrance -->
-<a
-    class="logo-link"
-    href="idir/">
-    <img
-        class="logo"
-        src="zwflogo.webp"
-        alt="ZeusWeusFilm logo">
-</a>
-<!-- ZeusWeusFilm title -->
-<h1>ZeusWeusFilm</h1>
-<!-- Projects -->
-<div class="projects">
-    <!-- Knock Knock -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ZeusWeusFilm</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        html {
+            background-color: #080a0b;
+        }
+
+        body {
+            background-color: #080a0b;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background image */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: calc(100% + 40px);
+            background-image: url("background.webp");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(5px);
+            opacity: 0.30;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Dark overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 10, 11, 0.55);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Keep content above background */
+        body > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Logo link */
+        .logo-link {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 35px;
+        }
+
+        /* Logo */
+        .logo {
+            display: block;
+            width: 120px;
+            max-width: 40vw;
+            height: auto;
+            margin: 0;
+        }
+
+        /* ZeusWeusFilm title */
+        h1 {
+            margin: 0 0 35px;
+            font-family: Georgia, serif;
+            font-size: 36px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            color: #e8e8e8;
+        }
+
+        /* Project gallery */
+        .projects {
+            --project-gap: 15px;
+
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--project-gap);
+        }
+
+        /* Project link */
+        .project {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        /* Project image */
+        .project img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition:
+                transform 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+        /* Hover effect */
+        .project:hover img {
+            transform: scale(1.03);
+            opacity: 0.85;
+        }
+
+        /* Project name */
+        .project-title {
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #e8e8e8;
+            text-shadow:
+                2px 2px 0 #222,
+                -1px -1px 0 #000,
+                0 0 12px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Featured Final Say tile */
+        .project-featured {
+            grid-column: 1 / -1;
+        }
+
+        /* Desktop featured image */
+        .featured-image {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: calc(
+                (100% - var(--project-gap) - var(--project-gap)) / 3
+            );
+            overflow: hidden;
+        }
+
+        .featured-image picture {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .featured-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Divider */
+        .separator {
+            width: 70%;
+            max-width: 700px;
+            height: 1px;
+            margin: 35px auto;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+        }
+
+        /* ZeusWeusFilm description */
+        .description {
+            width: 90%;
+            max-width: 1100px;
+            margin: 55px auto 60px;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #d6d6d6;
+            text-shadow:
+                1px 1px 0 #222,
+                0 0 8px rgba(255, 255, 255, 0.08);
+        }
+
+        /* New image links */
+        .extra-links {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .extra-link {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 4;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .extra-link img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition:
+                transform 0.3s ease,
+                opacity 0.3s ease;
+        }
+
+        .extra-link:hover img {
+            transform: scale(1.03);
+            opacity: 0.85;
+        }
+
+        /* Footer links */
+        .social-links {
+            margin: 0 auto;
+            padding-bottom: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #e8e8e8;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: opacity 0.2s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 0.65;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .logo-link {
+                margin: 20px auto 25px;
+            }
+
+            .logo {
+                width: 100px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .projects {
+                --project-gap: 35px;
+
+                width: 85%;
+                grid-template-columns: 1fr;
+            }
+
+            /* Featured tile becomes a regular square */
+            .project-featured {
+                grid-column: auto;
+            }
+
+            .featured-image {
+                padding-bottom: 100%;
+            }
+
+            .project-title {
+                font-size: 16px;
+            }
+
+            .separator {
+                width: 80%;
+                margin: 30px auto;
+            }
+
+            .description {
+                width: 85%;
+                font-size: 15px;
+                line-height: 1.5;
+                margin-top: 45px;
+            }
+
+            /* Stack new image links on mobile */
+            .extra-links {
+                width: 85%;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .social-links {
+                padding-bottom: 35px;
+                gap: 14px;
+            }
+
+            .social-links a {
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Tablet */
+        @media (min-width: 601px) and (max-width: 900px) {
+
+            .projects {
+                --project-gap: 10px;
+
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ZeusWeusFilm logo / secret IDIR entrance -->
     <a
-        class="project"
-        href="knock-knock/">
+        class="logo-link"
+        href="idir/">
         <img
-            src="knockknocklogo.webp"
-            alt="Knock Knock">
-        <div class="project-title">
-            Knock Knock
-        </div>
+            class="logo"
+            src="zwflogo.webp"
+            alt="ZeusWeusFilm logo">
     </a>
-    <!-- Fried Out -->
-    <a
-        class="project"
-        href="fried-out/">
-        <img
-            src="friedoutvol1logo.webp"
-            alt="Fried Out">
-        <div class="project-title">
-            Fried Out
-        </div>
-    </a>
-    <!-- Haunt-A-Files -->
-    <a
-        class="project"
-        href="haunt-a-files/">
-        <img
-            src="hauntafileslogo.webp"
-            alt="Haunt-A-Files">
-        <div class="project-title">
-            Haunt-A-Files
-        </div>
-    </a>
-</div>
-<!-- Divider -->
-<div class="separator"></div>
-<!-- Additional Divider -->
-<div class="separator"></div>
-<!-- ZeusCut and Steam Workshop Images -->
-<div class="images-section">
-    <a href="zeuscut/">
-        <img src="zeuscutlogo.webp" alt="ZeusCut">
-    </a>
-    <a href="https://steamcommunity.com/id/ZeusWeusFilm/myworkshopfiles">
-        <img src="steamworkshop.webp" alt="Steam Workshop">
-    </a>
-</div>
-<!-- Social Links -->
-<div class="social-links">
-    <!-- Your existing social links here -->
-</div>
+
+    <!-- ZeusWeusFilm title -->
+    <h1>ZeusWeusFilm</h1>
+
+    <!-- Projects -->
+    <div class="projects">
+
+        <!-- FEATURED: Final Say for Mr Everyday -->
+        <a
+            class="project project-featured"
+            href="final-say-for-mr-everyday/">
+
+            <div class="featured-image">
+
+                <picture>
+
+                    <!-- Mobile square artwork -->
+                    <source
+                        media="(max-width: 600px)"
+                        srcset="finalsayformreverydaylogo.webp">
+
+                    <!-- Desktop letterbox artwork -->
+                    <img
+                        src="finalsayformreveryday2.webp"
+                        alt="Final Say for Mr Everyday">
+
+                </picture>
+
+            </div>
+
+            <div class="project-title">
+                Final Say for Mr Everyday
+            </div>
+
+        </a>
+
+        <!-- Knock Knock -->
+        <a
+            class="project"
+            href="knock-knock/">
+
+            <img
+                src="knockknocklogo.webp"
+                alt="Knock Knock">
+
+            <div class="project-title">
+                Knock Knock
+            </div>
+
+        </a>
+
+        <!-- Fried Out -->
+        <a
+            class="project"
+            href="fried-out/">
+
+            <img
+                src="friedoutvol1logo.webp"
+                alt="Fried Out">
+
+            <div class="project-title">
+                Fried Out
+            </div>
+
+        </a>
+
+        <!-- Haunt-A-Files -->
+        <a
+            class="project"
+            href="haunt-a-files/">
+
+            <img
+                src="hauntafileslogo.webp"
+                alt="Haunt-A-Files">
+
+            <div class="project-title">
+                Haunt-A-Files
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="separator"></div>
+
+    <!-- ZeusWeusFilm description -->
+    <div class="description">
+        "You're going to know, how intent I was, on teaching you people that what you're doing is wrong, and maybe that's all that needs to be done to stop you from the greed you have, the hate you have, the anger, malice." <span style="white-space: nowrap;">- Marvin Heemeyer</span>
+    </div>
+
+    <!-- NEW DIVIDER -->
+    <div class="separator"></div>
+
+    <!-- ZEUSCUT AND STEAM WORKSHOP IMAGE LINKS -->
+    <div class="extra-links">
+
+        <!-- ZeusCut -->
+        <a
+            class="extra-link"
+            href="/zeuscut/">
+
+            <img
+                src="/zeuscutlogo.webp"
+                alt="ZeusCut">
+
+        </a>
+
+        <!-- Steam Workshop -->
+        <a
+            class="extra-link"
+            href="https://steamcommunity.com/id/ZeusWeusFilm/myworkshopfiles"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+                src="/steamworkshop.webp"
+                alt="ZeusWeusFilm Steam Workshop">
+
+        </a>
+
+    </div>
+
+    <!-- Footer links -->
+    <div class="social-links">
+
+        <a
+            href="contact">
+            Contact
+        </a>
+
+        <a
+            href="physical/">
+            Physical
+        </a>
+
+        <a
+            href="https://paypal.me/ASmyth115"
+            target="_blank"
+            rel="noopener noreferrer">
+            PayPal
+        </a>
+
+    </div>
+
+</body>
+</html>
