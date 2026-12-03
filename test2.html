@@ -198,8 +198,10 @@
 
         /* ZeusCut and Steam Workshop image links */
         .extra-links {
-            width: 90%;
-            max-width: 1100px;
+            --extra-gap: 15px;
+
+            width: 45%;
+            max-width: 550px;
             margin: 35px auto;
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -300,11 +302,11 @@
                 margin-top: 45px;
             }
 
-            /* Stack landscape image links on mobile */
+            /* Stack smaller landscape image links on mobile */
             .extra-links {
                 --extra-gap: 35px;
 
-                width: 85%;
+                width: 42.5%;
                 grid-template-columns: 1fr;
                 gap: var(--extra-gap);
                 margin: 30px auto;
@@ -328,6 +330,10 @@
                 --project-gap: 10px;
 
                 grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .extra-links {
+                --extra-gap: 10px;
             }
         }
     </style>
